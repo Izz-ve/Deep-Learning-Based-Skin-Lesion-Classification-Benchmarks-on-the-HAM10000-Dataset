@@ -1,6 +1,11 @@
 # Deep-Learning-Based-Skin-Lesion-Classification-Benchmarks-on-the-HAM10000-Dataset
 
-Unified cross-validation benchmarking notebooks for skin lesion classification (**HAM10000** and **ISIC-2017**), plus **PneumoniaMNIST**, comparing classical CNNs, Vision Transformers, Soft-Attention VGG16, and a Hybrid Quantum-Classical CNN (**HQCNN-P**).
+Unified cross-validation benchmarking notebooks for skin lesion classification (**HAM10000** and **ISIC-2017**), comparing classical CNNs, Soft-Attention VGG16, and a Hybrid Quantum-Classical CNN (**HQCNN-P**).
+
+> **Experiment Scope:**
+> - All reported experiments were run **only on the HAM10000 and ISIC-2017 datasets**.
+> - [MEDMNIST_classifier.ipynb](MEDMNIST_classifier.ipynb) (PneumoniaMNIST) is implemented and ready for future use, **but has not been run yet**.
+> - `vit_b_16` (Vision Transformer) is included in the model registry and can be opted into in **Cell 4**, **but was not run** in the experiments.
 
 ---
 
@@ -11,7 +16,7 @@ Unified cross-validation benchmarking notebooks for skin lesion classification (
 | [HAM10000_classifier.ipynb](HAM10000_classifier.ipynb) | HAM10000 | 7 (`akiec`, `bcc`, `bkl`, `df`, `mel`, `nv`, `vasc`) | `StratifiedGroupKFold` (`lesion_id`, 10 folds, **7:1:2** train/val/test) | Training-only (`N_PER_CLASS = 2000`, leak-free) | `outputs_ham10000/` |
 | [HAM10000_classifier_before_split.ipynb](HAM10000_classifier_before_split.ipynb) | HAM10000 | 7 (`akiec`, `bcc`, `bkl`, `df`, `mel`, `nv`, `vasc`) | `StratifiedKFold` (10 folds, **7:1:2** train/val/test) | Before-split (`N_PER_CLASS = 2000`) | `outputs_ham10000_before_split/` |
 | [ISIC_classifier.ipynb](ISIC_classifier.ipynb) | ISIC-2017 | 3 (`bkl`, `mel`, `nv`) | `StratifiedKFold` (10 folds, **7:1:2** train/val/test) | Training-only (`N_PER_CLASS = 960`) | `outputs_isic/` |
-| [MEDMNIST_classifier.ipynb](MEDMNIST_classifier.ipynb) | PneumoniaMNIST | 2 (`NL`, `PNA`) | `StratifiedKFold` (10 folds, **8:1:1** train/val/test) | None | `outputs_medmnist/` |
+| [MEDMNIST_classifier.ipynb](MEDMNIST_classifier.ipynb) | PneumoniaMNIST *(not run; for future use)* | 2 (`NL`, `PNA`) | `StratifiedKFold` (10 folds, **8:1:1** train/val/test) | None | `outputs_medmnist/` |
 
 ---
 
@@ -22,7 +27,7 @@ All unified classifier notebooks share the same model registry (configured via `
 - **`resnet18`** — ImageNet-pretrained ResNet-18
 - **`resnet34`** — ImageNet-pretrained ResNet-34
 - **`densenet121`** — ImageNet-pretrained DenseNet-121
-- **`vit_b_16`** — ImageNet-pretrained Vision Transformer (`ViT-B/16`)
+- **`vit_b_16`** — ImageNet-pretrained Vision Transformer (`ViT-B/16`) *(not run in experiments; available by setting `MODEL_NAME = "vit_b_16"` in Cell 4)*
 - **`sa_vgg16`** — Soft-Attention VGG-16 (`SAVGG16` with 16 spatial soft-attention maps, trained from scratch)
 - **`HQCNN-P`** — Hybrid Quantum-Classical CNN (`HQNNParallel` using PennyLane `default.qubit`, `Q=5` qubits, `C=23` parallel circuits, `I=2` variational layers)
 
@@ -87,7 +92,12 @@ Each run saves per-model artifacts under `outputs_<dataset>/<DATASET>/<MODEL_NAM
 - `*_cv_curves.png`, `*_cv_confusion_matrix.png`, `*_sample_predictions.png`
 - Shared cross-model summary at `outputs_<dataset>/results_tracker.csv` and `results_tracker.xlsx`
 
-Unified cross-validation benchmarking notebooks for skin lesion classification (**HAM10000** and **ISIC-2017**), plus **PneumoniaMNIST**, comparing classical CNNs, Vision Transformers, Soft-Attention VGG16, and a Hybrid Quantum-Classical CNN (**HQCNN-P**).
+Unified cross-validation benchmarking notebooks for skin lesion classification (**HAM10000** and **ISIC-2017**), comparing classical CNNs, Soft-Attention VGG16, and a Hybrid Quantum-Classical CNN (**HQCNN-P**).
+
+> **Experiment Scope:**
+> - All reported experiments were run **only on the HAM10000 and ISIC-2017 datasets**.
+> - [MEDMNIST_classifier.ipynb](MEDMNIST_classifier.ipynb) (PneumoniaMNIST) is implemented and ready for future use, **but has not been run yet**.
+> - `vit_b_16` (Vision Transformer) is included in the model registry and can be opted into in **Cell 4**, **but was not run** in the experiments.
 
 ---
 
@@ -98,7 +108,7 @@ Unified cross-validation benchmarking notebooks for skin lesion classification (
 | [HAM10000_classifier.ipynb](HAM10000_classifier.ipynb) | HAM10000 | 7 (`akiec`, `bcc`, `bkl`, `df`, `mel`, `nv`, `vasc`) | `StratifiedGroupKFold` (`lesion_id`, 10 folds, **7:1:2** train/val/test) | Training-only (`N_PER_CLASS = 2000`, leak-free) | `outputs_ham10000/` |
 | [HAM10000_classifier_before_split.ipynb](HAM10000_classifier_before_split.ipynb) | HAM10000 | 7 (`akiec`, `bcc`, `bkl`, `df`, `mel`, `nv`, `vasc`) | `StratifiedKFold` (10 folds, **7:1:2** train/val/test) | Before-split (`N_PER_CLASS = 2000`) | `outputs_ham10000_before_split/` |
 | [ISIC_classifier.ipynb](ISIC_classifier.ipynb) | ISIC-2017 | 3 (`bkl`, `mel`, `nv`) | `StratifiedKFold` (10 folds, **7:1:2** train/val/test) | Training-only (`N_PER_CLASS = 960`) | `outputs_isic/` |
-| [MEDMNIST_classifier.ipynb](MEDMNIST_classifier.ipynb) | PneumoniaMNIST | 2 (`NL`, `PNA`) | `StratifiedKFold` (10 folds, **8:1:1** train/val/test) | None | `outputs_medmnist/` |
+| [MEDMNIST_classifier.ipynb](MEDMNIST_classifier.ipynb) | PneumoniaMNIST *(not run; for future use)* | 2 (`NL`, `PNA`) | `StratifiedKFold` (10 folds, **8:1:1** train/val/test) | None | `outputs_medmnist/` |
 
 ---
 
@@ -109,7 +119,7 @@ All unified classifier notebooks share the same model registry (configured via `
 - **`resnet18`** — ImageNet-pretrained ResNet-18
 - **`resnet34`** — ImageNet-pretrained ResNet-34
 - **`densenet121`** — ImageNet-pretrained DenseNet-121
-- **`vit_b_16`** — ImageNet-pretrained Vision Transformer (`ViT-B/16`)
+- **`vit_b_16`** — ImageNet-pretrained Vision Transformer (`ViT-B/16`) *(not run in experiments; available by setting `MODEL_NAME = "vit_b_16"` in Cell 4)*
 - **`sa_vgg16`** — Soft-Attention VGG-16 (`SAVGG16` with 16 spatial soft-attention maps, trained from scratch)
 - **`HQCNN-P`** — Hybrid Quantum-Classical CNN (`HQNNParallel` using PennyLane `default.qubit`, `Q=5` qubits, `C=23` parallel circuits, `I=2` variational layers)
 
